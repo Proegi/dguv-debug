@@ -55,12 +55,17 @@ teil(torso, 0.12, 0.2, 0.08, 0x141415, 0.32, -0.4, 0.2);                 // Mult
 const gaffa = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 0.07, 20), new THREE.MeshLambertMaterial({ color: 0xa5a9ae }));
 gaffa.rotation.x = Math.PI / 2; gaffa.position.set(-0.33, -0.36, 0.26); torso.add(gaffa);   // Rolle Gaffa-Tape am Gürtel
 const kopf = klotz(0.5, 0.5, 0.5, HAUT); kopf.position.y = 1.85;
-teil(kopf, 0.56, 0.22, 0.56, 0x26272b, 0, 0.2, 0);                       // Mütze
-teil(kopf, 0.58, 0.08, 0.58, 0x45464c, 0, 0.1, 0);                       // Umschlag der Mütze
+const HAAR = 0x3b2a20;
+teil(kopf, 0.55, 0.14, 0.55, HAAR, 0, 0.22, 0);                           // Haare oben
+teil(kopf, 0.55, 0.3, 0.1, HAAR, 0, 0.08, -0.225);                       // Haare hinten
+for (const sx of [-0.265, 0.265]) teil(kopf, 0.05, 0.16, 0.36, HAAR, sx, 0.12, -0.06);   // Haare seitlich
+teil(kopf, 0.5, 0.05, 0.06, HAAR, 0, 0.16, 0.26);                        // Pony
+teil(kopf, 0.2, 0.2, 0.2, HAAR, 0, 0.4, -0.12);                          // Dutt
+teil(kopf, 0.22, 0.04, 0.22, 0xe0701a, 0, 0.3, -0.12);                   // Haargummi
 for (const sx of [-0.12, 0.12]) teil(kopf, 0.07, 0.08, 0.02, 0x2a2018, sx, 0.0, 0.255);   // Augen
-teil(kopf, 0.06, 0.07, 0.04, 0xcf9c74, 0, -0.07, 0.26);                  // Nase
+teil(kopf, 0.05, 0.05, 0.03, 0xd2a07a, 0, -0.06, 0.26);                  // Nase
 for (const sx of [-0.27, 0.27]) teil(kopf, 0.04, 0.1, 0.1, 0xcf9c74, sx, -0.03, 0);   // Ohren
-const gesicht = klotz(0.16, 0.035, 0.02, 0x7a3b30); gesicht.position.set(0, 1.74, 0.26);   // Mund
+const gesicht = klotz(0.15, 0.025, 0.02, 0xb8695c); gesicht.position.set(0, 1.69, 0.26);   // Mund
 const arm = () => {
   const a = klotz(0.3, 0.8, 0.3, SCHWARZ); a.position.set(-0.55, 1.2, 0);
   teil(a, 0.34, 0.1, 0.34, 0x4a4b51, 0, -0.27, 0);                        // Ärmelbund
